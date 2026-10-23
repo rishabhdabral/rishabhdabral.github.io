@@ -1027,7 +1027,9 @@ function renderPublications(){
 
     let mediaHtml = "";
     if (pub.media?.type === "video") {
-      mediaHtml = `<video src="${escapeAttr(pub.media.src)}" muted loop playsinline preload="metadata"></video>`;
+      // Poster: shown while loading and whenever the browser blocks autoplay (e.g. iOS Low Power Mode).
+      const poster = pub.media.poster || String(pub.media.src).replace(/^media\//, "media/posters/").replace(/\.mp4$/i, ".jpg");
+      mediaHtml = `<video src="${escapeAttr(pub.media.src)}" poster="${escapeAttr(poster)}" muted autoplay loop playsinline webkit-playsinline preload="metadata"></video>`;
     } else if (pub.media?.type === "img") {
       mediaHtml = `<img src="${escapeAttr(pub.media.src)}" alt="" loading="lazy" />`;
     } else {
@@ -1104,6 +1106,10 @@ function setupVideoAutoplay(){
   }, { threshold: 0.35 });
 
   for (const v of videos) {
+    // Safari only allows autoplay when the muted *property* is set; the attribute from innerHTML is not always enough.
+    v.muted = true;
+    v.defaultMuted = true;
+    v.playsInline = true;
     videoObserver.observe(v);
   }
 }
