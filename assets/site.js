@@ -58,6 +58,28 @@ const NEWS = [
 
 const PUBLICATIONS = [
   {
+    "title": "Disentangled Representations for Zero-shot Behavioral Style Transfer",
+    "primary_url": "https://openreview.net/forum?id=HWCHKGep3x",
+    "authors": "M. Hamza Mughal, Rishabh Dabral, Vera Demberg, Christian Theobalt",
+    "venue": "International Conference on Learning Representations (ICLR), 2027",
+    "year": 2027,
+    "links": {
+      "Paper": "https://openreview.net/forum?id=HWCHKGep3x"
+    },
+    "media": {
+      "type": "img",
+      "src": "media/discodec.png"
+    },
+    "topics": [
+      "Human Motion",
+      "Motion Synthesis",
+      "Gesture Synthesis",
+      "Generative Models"
+    ],
+    "venue_key": "ICLR",
+    "is_new": true
+  },
+  {
     "title": "ReFree: Towards Realistic Co-Speech Video Generation via Reward-Free RL and Multilevel Speech Guidance",
     "primary_url": "https://salaheldinyoussry.github.io/ReFree-S2V/",
     "authors": "Salaheldin Mohamed, M. Hamza Mughal, Rishabh Dabral, Christian Theobalt",
@@ -79,7 +101,7 @@ const PUBLICATIONS = [
       "Multi-modal"
     ],
     "venue_key": "NeurIPS",
-    "is_new": true
+    "is_new": false
   },
   {
     "title": "Grasp in Gaussians: Fast Monocular Reconstruction of Dynamic Hand-Object Interactions",
@@ -104,7 +126,7 @@ const PUBLICATIONS = [
       "Tracking",
     ],
     "venue_key": "SIGGRAPH",
-    "is_new": true
+    "is_new": false
   },
   {
     "title": "Generative Relightable Avatars",
